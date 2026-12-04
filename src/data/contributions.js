@@ -29,7 +29,6 @@ export const contributions = [
     ],
     stack: ['C++', 'SPIR-V', 'Vulkan', 'GPU-AV'],
   },
-
   {
     id: 'vvl-instruction-boundary',
     project: 'Vulkan-ValidationLayers',
@@ -53,7 +52,6 @@ export const contributions = [
     ],
     stack: ['C++', 'SPIR-V', 'Vulkan', 'GPU-AV'],
   },
-
   {
     id: 'vvl-gpl-independent-sets',
     project: 'Vulkan-ValidationLayers',
@@ -75,7 +73,6 @@ export const contributions = [
     ],
     stack: ['C++', 'Vulkan', 'GPL'],
   },
-
   {
     id: 'vvl-unorm-tolerance',
     project: 'Vulkan-ValidationLayers',
@@ -94,7 +91,6 @@ export const contributions = [
     ],
     stack: ['C++', 'Vulkan'],
   },
-
   {
     id: 'vvl-plane-view-format',
     project: 'Vulkan-ValidationLayers',
@@ -115,7 +111,6 @@ export const contributions = [
     ],
     stack: ['C++', 'Vulkan', 'YCbCr'],
   },
-
   {
     id: 'vvl-test-portability',
     project: 'Vulkan-ValidationLayers',
@@ -136,7 +131,6 @@ export const contributions = [
     ],
     stack: ['C++', 'SPIR-V', 'Vulkan'],
   },
-
   {
     id: 'vvl-bp-ds-resolve-access',
     project: 'Vulkan-ValidationLayers',
@@ -156,7 +150,6 @@ export const contributions = [
     ],
     stack: ['C++', 'Vulkan', 'synchronization'],
   },
-
   {
     id: 'vvl-dedicated-export-alloc',
     project: 'Vulkan-ValidationLayers',
@@ -176,7 +169,6 @@ export const contributions = [
     ],
     stack: ['C++', 'Vulkan', 'external memory'],
   },
-
   {
     id: 'vvl-import-vuid-per-struct',
     project: 'Vulkan-ValidationLayers',
@@ -195,7 +187,6 @@ export const contributions = [
     ],
     stack: ['C++', 'Vulkan', 'external memory'],
   },
-
   {
     id: 'vvl-copy-indirect-3d',
     project: 'Vulkan-ValidationLayers',
@@ -214,7 +205,6 @@ export const contributions = [
     ],
     stack: ['C++', 'Vulkan'],
   },
-
   {
     id: 'vvl-allocation-count-vector',
     project: 'Vulkan-ValidationLayers',
@@ -233,7 +223,6 @@ export const contributions = [
     ],
     stack: ['C++', 'Vulkan', 'tests'],
   },
-
   {
     id: 'glslang-task-payload',
     project: 'glslang',
@@ -252,7 +241,6 @@ export const contributions = [
     ],
     stack: ['C++', 'GLSL', 'mesh shading'],
   },
-
   {
     id: 'glslang-mesh-output-read',
     project: 'glslang',
@@ -271,7 +259,23 @@ export const contributions = [
     ],
     stack: ['C++', 'GLSL', 'mesh shading'],
   },
-
+  {
+    id: 'glslang-spirv-instruction-image-format',
+    project: 'glslang',
+    org: 'KhronosGroup',
+    kind: 'pr',
+    pr: { number: 4563, url: 'https://github.com/KhronosGroup/glslang/pull/4563', state: 'open' },
+    date: '2026-12',
+    diff: '+90 / -1',
+    title: 'spirv_instruction parameters rejected formatted images',
+    short: 'an r32ui image could not be passed to a plain uimage2D spirv_instruction parameter, even though nothing is ever called.',
+    summary:
+      'spirv_instruction arguments were format-checked like normal function parameters. the argument goes straight into the instruction with its own type, so parameters with no format now accept any image. parameters that declare one are still checked.',
+    detail: [
+      'new spv.intrinsicsSpirvInstructionImageFormat.comp fails without the change. Test/runtests passes.',
+    ],
+    stack: ['C++', 'SPIR-V', 'GLSL'],
+  },
   {
     id: 'vvl-mesh-output-clamp',
     project: 'Vulkan-ValidationLayers',
@@ -290,7 +294,6 @@ export const contributions = [
     ],
     stack: ['C++', 'SPIR-V', 'GPU-AV', 'mesh shading'],
   },
-
   {
     id: 'vvl-mesh-device-address',
     project: 'Vulkan-ValidationLayers',
@@ -310,7 +313,6 @@ export const contributions = [
     ],
     stack: ['C++', 'Vulkan', 'GPU-AV', 'mesh shading'],
   },
-
   {
     id: 'vvl-coopmat-stride-units',
     project: 'Vulkan-ValidationLayers',
@@ -330,7 +332,79 @@ export const contributions = [
     ],
     stack: ['C++', 'SPIR-V', 'GPU-AV', 'cooperative matrix'],
   },
-
+  {
+    id: 'vvl-unused-attachment-layout-test',
+    project: 'Vulkan-ValidationLayers',
+    org: 'KhronosGroup',
+    kind: 'pr',
+    merged: true,
+    pr: { number: 13646, url: 'https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13646', state: 'merged' },
+    date: '2026-11',
+    diff: '+59 / -0',
+    title: 'a three-year-old layout report, closed with a test',
+    short: 'turned issue #4646 into a positive test that proves the layout check no longer misfires, and that it still fires when it should.',
+    summary:
+      'a render pass with a color attachment no subpass uses, then a barrier to SHADER_READ_ONLY, then a second command buffer sampling it, all in one submit. no error on main, so the issue only needed a test to close it.',
+    detail: [
+      'removing the barrier makes the test report VUID-vkCmdDraw-None-09600, so it really reaches the layout check rather than passing by accident.',
+    ],
+    stack: ['C++', 'Vulkan'],
+  },
+  {
+    id: 'vvl-unaccessed-array-layout',
+    project: 'Vulkan-ValidationLayers',
+    org: 'KhronosGroup',
+    kind: 'pr',
+    merged: true,
+    pr: { number: 13709, url: 'https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13709', state: 'merged' },
+    date: '2026-11',
+    diff: '+113 / -1',
+    title: 'layout errors for descriptor array elements the shader never touches',
+    short: 'the 00344 layout check walked every element of a descriptor array, so an element the shader never read could still raise an error.',
+    summary:
+      'with tex[2] and a shader that only uses tex[0], a different layout in tex[1] was reported. layout tracking already skipped those elements with IsImageAtIndexStaticallyAccessed(), so validation now uses the same check.',
+    detail: [
+      'positive and negative tests, the positive one fails on main. full suite passes.',
+    ],
+    stack: ['C++', 'Vulkan'],
+  },
+  {
+    id: 'vvl-subgroup-barrier-race',
+    project: 'Vulkan-ValidationLayers',
+    org: 'KhronosGroup',
+    kind: 'pr',
+    merged: true,
+    pr: { number: 13753, url: 'https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13753', state: 'merged' },
+    date: '2026-11',
+    diff: '+56 / -0',
+    title: 'GPU-AV reported races across subgroup barriers',
+    short: 'the shared memory data race pass ignored Subgroup scope barriers, so Slang\'s GroupMemoryBarrierWithWaveSync produced false RaceOnAtomic reports.',
+    summary:
+      'the pass only cleared its shadow memory on a Workgroup scope barrier. a Subgroup scope OpControlBarrier was ignored and every access after it looked racy. following jeffbolznv\'s suggestion, the pass now skips shaders that use one.',
+    detail: [
+      'GLSL and Slang tests, both fail on main. no new GPU-AV failures on RADV.',
+    ],
+    stack: ['C++', 'SPIR-V', 'Vulkan', 'GPU-AV'],
+  },
+  {
+    id: 'vvl-nested-struct-location-block',
+    project: 'Vulkan-ValidationLayers',
+    org: 'KhronosGroup',
+    kind: 'pr',
+    merged: true,
+    pr: { number: 13789, url: 'https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13789', state: 'merged' },
+    date: '2026-12',
+    diff: '+617 / -186',
+    title: 'the stage interface check skipped any block with a nested struct',
+    short: 'a Location on the block plus a struct member switched off the whole interface check. those members now get real slot checks.',
+    summary:
+      'when a block carried its own Location, any struct member set nested_struct and the stage interface comparison was skipped entirely. those members now go through GetStructInterfaceSlots(), like blocks with a Location on each member, so the workaround is gone and the disabled NestedStructInBlock test runs again.',
+    detail: [
+      'review turned up a second bug: a member\'s slot span was emitted once per Location, so mat3 and dvec3 members spilled and hid real mismatches. fixed in the same PR with 64-bit matrix tests.',
+      'NestedStructArrayInBlock now covers arrays of structs.',
+    ],
+    stack: ['C++', 'SPIR-V', 'Vulkan'],
+  },
   {
     id: 'spirv-tools-dead-members',
     project: 'SPIRV-Tools',
@@ -349,7 +423,6 @@ export const contributions = [
     ],
     stack: ['C++', 'SPIR-V', 'compilers'],
   },
-
   {
     id: 'spirv-tools-long-vector-access-chain',
     project: 'SPIRV-Tools',
@@ -368,7 +441,6 @@ export const contributions = [
     ],
     stack: ['C++', 'SPIR-V', 'compilers'],
   },
-
   {
     id: 'spirv-tools-coopmat-nv-access-chain',
     project: 'SPIRV-Tools',
@@ -387,13 +459,13 @@ export const contributions = [
     ],
     stack: ['C++', 'SPIR-V', 'compilers'],
   },
-
   {
     id: 'spirv-tools-small-int-constants',
     project: 'SPIRV-Tools',
     org: 'KhronosGroup',
     kind: 'pr',
-    pr: { number: 6990, url: 'https://github.com/KhronosGroup/SPIRV-Tools/pull/6990', state: 'open' },
+    merged: true,
+    pr: { number: 6990, url: 'https://github.com/KhronosGroup/SPIRV-Tools/pull/6990', state: 'merged' },
     date: '2026-10',
     diff: '+149 / -1',
     title: 'the optimizer folded to 8-bit constants the module could not declare',
@@ -405,25 +477,42 @@ export const contributions = [
     ],
     stack: ['C++', 'SPIR-V', 'compilers'],
   },
-
   {
-    id: 'spirv-tools-member-decorate-id',
+    id: 'spirv-tools-small-int-pointers',
     project: 'SPIRV-Tools',
     org: 'KhronosGroup',
     kind: 'pr',
-    pr: { number: 6996, url: 'https://github.com/KhronosGroup/SPIRV-Tools/pull/6996', state: 'open' },
-    date: '2026-10',
-    diff: '+125 / -8',
-    title: 'dead code elimination deleted ids a decoration still used',
-    short: 'ADCE removed constants only used by OpMemberDecorateIdEXT but kept the decoration, leaving it pointing at nothing.',
+    merged: true,
+    pr: { number: 7035, url: 'https://github.com/KhronosGroup/SPIRV-Tools/pull/7035', state: 'merged' },
+    date: '2026-11',
+    diff: '+76 / -2',
+    title: 'the validator looked through pointers for 8/16-bit types',
+    short: 'a pointer to half4 was treated like a 16-bit value, so valid modules wanted StoragePushConstant16 and rejected a uint64 bitcast.',
     summary:
-      'the decoration manager never registered OpMemberDecorateIdEXT, so six of glslang\'s descriptor heap tests came out of -O with undefined forward references. its operands are now kept live like OpDecorateId, and the decoration goes when its target does.',
+      'the 8/16-bit capability checks recursed into pointee types. with StorageBuffer16BitAccess but no Float16, a pointer to half4 tripped the push constant rule, and an OpBitcast from uint64 to that pointer failed. both checks now stop at pointers.',
     detail: [
-      'two ADCE tests, live and dead target. test_opt passes on release and debug, and the six heap shaders validate.',
+      'a test for each case from the issue, both fail on main. full suite passes.',
     ],
     stack: ['C++', 'SPIR-V', 'compilers'],
   },
-
+  {
+    id: 'spirv-tools-signed-div-fold',
+    project: 'SPIRV-Tools',
+    org: 'KhronosGroup',
+    kind: 'pr',
+    merged: true,
+    pr: { number: 7051, url: 'https://github.com/KhronosGroup/SPIRV-Tools/pull/7051', state: 'merged' },
+    date: '2026-12',
+    diff: '+43 / -9',
+    title: 'spirv-opt crashed folding INT64_MIN / -1',
+    short: 'constant folding did the signed division on the host, which traps on overflow. OpSMod also folded 100 mod -10 to -10.',
+    summary:
+      'x / -1 is -x and x % -1 is 0, so those now fold without dividing; the overflowing case is undefined in SPIR-V, so it wraps. separately, OpSMod added the divisor to a zero remainder when the divisor was negative. a zero remainder is now left alone.',
+    detail: [
+      'fixes two issues. a test for each case: three crash and one gives the wrong answer on main.',
+    ],
+    stack: ['C++', 'SPIR-V', 'compilers'],
+  },
   {
     id: 'spirv-cross-self-referential-bda',
     project: 'SPIRV-Cross',
@@ -442,7 +531,6 @@ export const contributions = [
     ],
     stack: ['C++', 'SPIR-V', 'GLSL'],
   },
-
   {
     id: 'spirv-cross-mesh-point-size',
     project: 'SPIRV-Cross',
@@ -461,7 +549,6 @@ export const contributions = [
     ],
     stack: ['C++', 'HLSL', 'mesh shading'],
   },
-
   {
     id: 'spirv-cross-long-vector-spec-const',
     project: 'SPIRV-Cross',
@@ -480,7 +567,60 @@ export const contributions = [
     ],
     stack: ['C++', 'SPIR-V', 'GLSL'],
   },
-
+  {
+    id: 'spirv-cross-ssbo-below-430',
+    project: 'SPIRV-Cross',
+    org: 'KhronosGroup',
+    kind: 'pr',
+    merged: true,
+    pr: { number: 2745, url: 'https://github.com/KhronosGroup/SPIRV-Cross/pull/2745', state: 'merged' },
+    date: '2026-11',
+    diff: '+47 / -0',
+    title: 'GLSL output below 4.30 used storage blocks without the extension',
+    short: 'storage buffers are only core from GLSL 4.30, so older targets got output that did not compile. it now requires GL_ARB_shader_storage_buffer_object.',
+    summary:
+      'the same treatment compute shaders below 4.30 already get with GL_ARB_compute_shader.',
+    detail: [
+      'test at GLSL 4.20. all suites pass.',
+    ],
+    stack: ['C++', 'SPIR-V', 'GLSL'],
+  },
+  {
+    id: 'spirv-cross-msl-mesh-clip-distance',
+    project: 'SPIRV-Cross',
+    org: 'KhronosGroup',
+    kind: 'pr',
+    merged: true,
+    pr: { number: 2761, url: 'https://github.com/KhronosGroup/SPIRV-Cross/pull/2761', state: 'merged' },
+    date: '2026-11',
+    diff: '+540 / -0',
+    title: 'whole-array clip distance stores in MSL mesh shaders',
+    short: 'mesh outputs live in threadgroup storage on Metal, so storing a whole gl_ClipDistance array came out as a plain assignment that does not compile.',
+    summary:
+      'the clip/cull distance case in emit_array_copy() only matched Output storage, and mesh outputs are remapped to threadgroup memory. those stores now use spvArrayCopyFromStackToThreadGroup().',
+    detail: [
+      'mesh shader test added.',
+    ],
+    stack: ['C++', 'SPIR-V', 'Metal', 'mesh shading'],
+  },
+  {
+    id: 'moltenvk-integer-clear',
+    project: 'MoltenVK',
+    org: 'KhronosGroup',
+    kind: 'pr',
+    pr: { number: 2930, url: 'https://github.com/KhronosGroup/MoltenVK/pull/2930', state: 'open' },
+    date: '2026-11',
+    diff: '+47 / -3',
+    title: 'vkCmdClearAttachments rounded 32-bit integer clear values',
+    short: 'integer clear colors went to the shader as float4, so values above 2^24 lost their low bits. they now go through as raw bits.',
+    summary:
+      '0x01000001 came back as 0x01000000. integer clear colors are now passed as raw bits and read back with as_type in the generated shader, and 8/16-bit formats still saturate like before.',
+    detail: [
+      'on an M4: the issue\'s repro goes from 21/30 to 30/30 exact, and vkCmdClearAttachments now matches vkCmdClearColorImage on all 66 format/value pairs tried (61 on main).',
+      'also checked KosmicKrisp, Mesa\'s Vulkan on Metal driver: 30/30 and 66/66 already.',
+    ],
+    stack: ['C++', 'Vulkan', 'Metal'],
+  },
   {
     id: 'wgpu-mesh-bundle-multiview',
     project: 'wgpu',
@@ -499,7 +639,6 @@ export const contributions = [
     ],
     stack: ['Rust', 'WebGPU', 'mesh shading'],
   },
-
   {
     id: 'naga-mesh-local-invocation-index',
     project: 'wgpu',
@@ -518,13 +657,13 @@ export const contributions = [
     ],
     stack: ['Rust', 'SPIR-V', 'naga', 'mesh shading'],
   },
-
   {
     id: 'wgpu-amd-mesh-zero-init',
     project: 'wgpu',
     org: 'gfx-rs',
     kind: 'pr',
-    pr: { number: 10692, url: 'https://github.com/gfx-rs/wgpu/pull/10692', state: 'open' },
+    merged: true,
+    pr: { number: 10692, url: 'https://github.com/gfx-rs/wgpu/pull/10692', state: 'merged' },
     date: '2026-10',
     diff: '+22 / -1',
     title: 'the mesh shader example panicked on AMD\'s Windows driver',
@@ -536,13 +675,30 @@ export const contributions = [
     ],
     stack: ['Rust', 'Vulkan', 'mesh shading'],
   },
-
+  {
+    id: 'naga-texture-sampler-let',
+    project: 'wgpu',
+    org: 'gfx-rs',
+    kind: 'pr',
+    merged: true,
+    pr: { number: 11108, url: 'https://github.com/gfx-rs/wgpu/pull/11108', state: 'merged' },
+    date: '2026-12',
+    diff: '+20 / -2',
+    title: 'naga never advertised texture_and_sampler_let',
+    short: 'naga already handled let bindings of textures and samplers, but never reported the extension, so requires texture_and_sampler_let was rejected.',
+    summary:
+      'flagged during Firefox bug 2009864. the extension is now in naga\'s implemented list and WgslLanguageFeatures, and the two WebGPU CTS lines that now pass moved from fail.lst to test.lst.',
+    detail: [
+      'CTS webgpu:shader,validation,decl,let:* on Vulkan (RADV, RX 9070 XT).',
+    ],
+    stack: ['Rust', 'WebGPU', 'naga'],
+  },
   {
     id: 'dxc-mesh-nested-structs',
     project: 'DirectXShaderCompiler',
     org: 'microsoft',
     kind: 'pr',
-    pr: { number: 8982, url: 'https://github.com/microsoft/DirectXShaderCompiler/pull/8982', state: 'open' },
+    pr: { number: 8982, url: 'https://github.com/microsoft/DirectXShaderCompiler/pull/8982', state: 'open', review: 'approved' },
     date: '2026-09',
     diff: '+233 / -14',
     title: 'nested structs in mesh shader outputs crashed the SPIR-V backend',
@@ -554,7 +710,6 @@ export const contributions = [
     ],
     stack: ['C++', 'HLSL', 'SPIR-V', 'mesh shading'],
   },
-
   {
     id: 'dxc-cull-primitive-non-bool',
     project: 'DirectXShaderCompiler',
@@ -572,13 +727,13 @@ export const contributions = [
     ],
     stack: ['C++', 'HLSL', 'SPIR-V', 'mesh shading'],
   },
-
   {
     id: 'dxc-cull-primitive-ps-input',
     project: 'DirectXShaderCompiler',
     org: 'microsoft',
     kind: 'pr',
-    pr: { number: 9088, url: 'https://github.com/microsoft/DirectXShaderCompiler/pull/9088', state: 'open' },
+    merged: true,
+    pr: { number: 9088, url: 'https://github.com/microsoft/DirectXShaderCompiler/pull/9088', state: 'merged' },
     date: '2026-10',
     diff: '+20 / -4',
     title: 'a pixel shader reading SV_CullPrimitive failed SPIR-V validation',
@@ -590,7 +745,23 @@ export const contributions = [
     ],
     stack: ['C++', 'HLSL', 'SPIR-V', 'mesh shading'],
   },
-
+  {
+    id: 'dxc-lit-pow-half',
+    project: 'DirectXShaderCompiler',
+    org: 'microsoft',
+    kind: 'pr',
+    pr: { number: 9185, url: 'https://github.com/microsoft/DirectXShaderCompiler/pull/9185', state: 'open' },
+    date: '2026-12',
+    diff: '+59 / -18',
+    title: 'lit() computed the wrong specular term on SPIR-V',
+    short: 'the specular term was n_dot_h * m instead of pow(n_dot_h, m), and half arguments failed validation.',
+    summary:
+      'lit(0.5, 0.25, 2) gave 0.5 instead of 0.0625. everything was also built as float, so half failed spirv-val or hit a SPIRV-Tools assert with constant arguments. it now uses Pow and the return type\'s element type, matching DXIL.',
+    detail: [
+      'updated the existing test, added a half test and one without -fcgl so spirv-val runs on both. all three fail without the fix; CodeGenSPIRV passes.',
+    ],
+    stack: ['C++', 'HLSL', 'SPIR-V'],
+  },
   {
     id: 'mesa-lvp-callee-exec-mask',
     project: 'mesa',
@@ -609,7 +780,6 @@ export const contributions = [
     ],
     stack: ['C', 'LLVM', 'Mesa', 'ray tracing'],
   },
-
   {
     id: 'mesa-lvp-cull-primitive',
     project: 'mesa',
@@ -627,13 +797,13 @@ export const contributions = [
     ],
     stack: ['C', 'LLVM', 'Mesa', 'mesh shading'],
   },
-
   {
     id: 'mesa-lvp-unwritten-indices',
     project: 'mesa',
     org: 'mesa',
     kind: 'pr',
-    pr: { number: 45314, url: 'https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45314', state: 'open' },
+    merged: true,
+    pr: { number: 45314, url: 'https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45314', state: 'merged' },
     date: '2026-10',
     diff: '+3 / -2',
     title: 'a valid mesh shader without primitive indices crashed lavapipe',
@@ -645,8 +815,6 @@ export const contributions = [
     ],
     stack: ['C', 'Mesa', 'mesh shading'],
   },
-
-
   {
     id: 'mesa-heap-data-loads',
     project: 'mesa',
@@ -664,7 +832,6 @@ export const contributions = [
     ],
     stack: ['C', 'NIR', 'Mesa', 'Vulkan'],
   },
-
   {
     id: 'mesa-radv-queue-flags',
     project: 'mesa',
@@ -681,7 +848,6 @@ export const contributions = [
     ],
     stack: ['C', 'RADV', 'Vulkan'],
   },
-
   {
     id: 'mesa-radv-query-pool',
     project: 'mesa',
@@ -698,7 +864,24 @@ export const contributions = [
     ],
     stack: ['C', 'RADV', 'Vulkan Video'],
   },
-
+  {
+    id: 'mesa-lvp-three-oob',
+    project: 'mesa',
+    org: 'mesa',
+    kind: 'pr',
+    merged: true,
+    pr: { number: 46677, url: 'https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46677', state: 'merged' },
+    date: '2026-12',
+    diff: '+39 / -24',
+    title: 'three out-of-bounds accesses in lavapipe',
+    short: 'crashes and an invalid write that Spencer Fricke\'s new validation layer tests caught in lavapipe, fixed in one MR.',
+    summary:
+      'queue family pNext lookups ran before checking element 0 existed, so a count of 0 segfaulted. stencil-only copies to memory used the packed depth/stencil format and wrote 8 bytes per texel into a 1-byte-per-texel buffer. the viewmask was never cleared at end of rendering, so a timestamp after a multiview pass wrote one query per view past the end of the pool.',
+    detail: [
+      'the tests crash (two) or hit a valgrind invalid write (one) on main and pass cleanly with the fixes. targeted CTS matches before and after.',
+    ],
+    stack: ['C', 'Vulkan', 'lavapipe'],
+  },
   {
     id: 'llama-vulkan-im2col-align',
     project: 'llama.cpp',
@@ -722,7 +905,6 @@ export const contributions = [
     ],
     stack: ['GLSL', 'Vulkan', 'SPIR-V'],
   },
-
   {
     id: 'lemonade-gpu-name',
     project: 'lemonade',
@@ -746,7 +928,6 @@ export const contributions = [
     ],
     stack: ['C++', 'libdrm', 'ROCm', 'ctest'],
   },
-
   {
     id: 'lemonade-embedding-batch',
     project: 'lemonade',
@@ -769,7 +950,6 @@ export const contributions = [
     ],
     stack: ['Python', 'llama.cpp', 'REST'],
   },
-
   {
     id: 'whisper-backend-dl-tests',
     project: 'whisper.cpp',
@@ -793,7 +973,6 @@ export const contributions = [
     ],
     stack: ['C++', 'CMake', 'ctest'],
   },
-
   {
     id: 'whisper-backend-dl-ci',
     project: 'whisper.cpp',
@@ -815,27 +994,6 @@ export const contributions = [
     ],
     stack: ['GitHub Actions', 'CMake', 'ctest'],
   },
-
-  {
-    id: 'espeak-voice-oob',
-    project: 'espeak-ng',
-    org: 'espeak-ng',
-    kind: 'pr',
-    pr: { number: 2530, url: 'https://github.com/espeak-ng/espeak-ng/pull/2530', state: 'open' },
-    date: '2026-09',
-    diff: '+3 / -1',
-    title: 'out-of-bounds read on ordinary voice selection',
-    short: 'an out-of-bounds read on nearly every run, found under UBSan.',
-    summary:
-      'a size_t subtraction in SelectVoiceByName wraps for two-character voice identifiers, so selecting a voice reads one byte before a heap string, on essentially every run. found under UBSan.',
-    detail: [
-      'three voices sit at the top level of espeak-ng-data/voices, so their identifiers are two characters. strlen(id) - last_part_len is evaluated as unsigned, wraps, and strcasecmp reads id[-1].',
-      'CI never saw it: the ubsan leg runs with halt_on_error=1 but its clang does not apply the pointer-overflow check, and valgrind reports zero errors because id[-1] still lands inside the same heap block.',
-      'the fix hoists the length into an int and skips identifiers too short to match. phoneme output is byte-identical across all 151 voices, and the clang UBSan suite goes from 15 failures to 19 of 19.',
-    ],
-    stack: ['C', 'UBSan', 'valgrind'],
-  },
-
   {
     id: 'whisper-vad-layers',
     project: 'whisper.cpp',
@@ -856,7 +1014,6 @@ export const contributions = [
     ],
     stack: ['C++', 'AddressSanitizer'],
   },
-
   {
     id: 'candle-ggml-slice',
     project: 'candle',
@@ -876,7 +1033,6 @@ export const contributions = [
     ],
     stack: ['Rust', 'Miri', 'unsafe'],
   },
-
   {
     id: 'candle-safetensors-copy',
     project: 'candle',
@@ -896,13 +1052,13 @@ export const contributions = [
     ],
     stack: ['Rust', 'Miri', 'unsafe'],
   },
-
   {
     id: 'tokenizers-bpe-prefix',
     project: 'tokenizers',
     org: 'huggingface',
     kind: 'pr',
-    pr: { number: 2398, url: 'https://github.com/huggingface/tokenizers/pull/2398', state: 'open' },
+    merged: true,
+    pr: { number: 2398, url: 'https://github.com/huggingface/tokenizers/pull/2398', state: 'merged' },
     date: '2026-09',
     diff: '+68 / -15',
     title: 'invalid UTF-8 and panics from a malformed BPE merge list',
@@ -916,13 +1072,13 @@ export const contributions = [
     ],
     stack: ['Rust', 'unsafe', 'UTF-8'],
   },
-
   {
     id: 'espeak-truncated-data',
     project: 'espeak-ng',
     org: 'espeak-ng',
     kind: 'pr',
-    pr: { number: 2537, url: 'https://github.com/espeak-ng/espeak-ng/pull/2537', state: 'open' },
+    merged: true,
+    pr: { number: 2537, url: 'https://github.com/espeak-ng/espeak-ng/pull/2537', state: 'merged' },
     date: '2026-09',
     diff: '+61 / -2',
     title: 'crash on a zero-length phoneme data file',
@@ -936,7 +1092,6 @@ export const contributions = [
     ],
     stack: ['C', 'AddressSanitizer', 'cppcheck'],
   },
-
   {
     id: 'llama-build-info',
     project: 'llama.cpp',
@@ -956,26 +1111,6 @@ export const contributions = [
     ],
     stack: ['CMake', 'git'],
   },
-
-  {
-    id: 'espeak-fallthrough',
-    project: 'espeak-ng',
-    org: 'espeak-ng',
-    kind: 'pr',
-    pr: { number: 2529, url: 'https://github.com/espeak-ng/espeak-ng/pull/2529', state: 'open' },
-    date: '2026-09',
-    diff: '+34 / -11',
-    title: 'catch a missing break in the language table at compile time',
-    short: 'turn on a compiler warning that catches a missing break in a thousand-line table.',
-    summary:
-      'a missing break in the thousand-line language switch silently gives one language another\'s settings, and the audio-hash tests invite pasting in the new hash. -Wimplicit-fallthrough now catches it.',
-    detail: [
-      'reintroducing the exact bug from the issue is flagged by both CI compilers, gcc 16 and clang 22, at the line numbers quoted in the PR.',
-      'the existing intentional fall-throughs are annotated, and the warning is scoped to the library target so the vendored ucd-tools stays untouched.',
-    ],
-    stack: ['C', 'CMake', 'compiler warnings'],
-  },
-
   {
     id: 'pdf-rs-robustness',
     project: 'pdf',
@@ -996,7 +1131,6 @@ export const contributions = [
     ],
     stack: ['Rust', 'PDF'],
   },
-
   {
     id: 'whisper-vad-docs',
     project: 'whisper.cpp',
@@ -1017,7 +1151,6 @@ export const contributions = [
     ],
     stack: ['C', 'technical writing'],
   },
-
   {
     id: 'lemonade-gui3-favicon',
     project: 'lemonade',
@@ -1034,13 +1167,13 @@ export const contributions = [
     detail: [],
     stack: ['webpack', 'JavaScript'],
   },
-
   {
     id: 'lemonade-pull-variants-400',
     project: 'lemonade',
     org: 'lemonade-sdk',
     kind: 'pr',
-    pr: { number: 3673, url: 'https://github.com/lemonade-sdk/lemonade/pull/3673', state: 'open' },
+    merged: true,
+    pr: { number: 3673, url: 'https://github.com/lemonade-sdk/lemonade/pull/3673', state: 'merged' },
     date: '2026-09',
     diff: '+33 / -4',
     title: 'model search filled the server log with 500s',
@@ -1052,13 +1185,13 @@ export const contributions = [
     ],
     stack: ['C++', 'REST'],
   },
-
   {
     id: 'lemonade-gui3-favicon-symlink',
     project: 'lemonade',
     org: 'lemonade-sdk',
     kind: 'pr',
-    pr: { number: 3674, url: 'https://github.com/lemonade-sdk/lemonade/pull/3674', state: 'open' },
+    merged: true,
+    pr: { number: 3674, url: 'https://github.com/lemonade-sdk/lemonade/pull/3674', state: 'merged' },
     date: '2026-09',
     title: 'the GUI3 desktop app panicked at launch on Windows',
     short: 'a symlinked icon became a 32-byte text file on Windows checkouts. stored it as a real file.',
@@ -1067,7 +1200,6 @@ export const contributions = [
     detail: [],
     stack: ['Rust', 'git'],
   },
-
   {
     id: 'llamacpp-rocm-build-number',
     project: 'llamacpp-rocm',
@@ -1084,7 +1216,23 @@ export const contributions = [
     detail: [],
     stack: ['GitHub Actions', 'git'],
   },
-
+  {
+    id: 'wooting-80he-plus',
+    project: 'wooting-rgb-sdk',
+    org: 'WootingKb',
+    kind: 'pr',
+    pr: { number: 77, url: 'https://github.com/WootingKb/wooting-rgb-sdk/pull/77', state: 'open' },
+    date: '2026-12',
+    diff: '+11 / -0',
+    title: 'the RGB SDK did not recognise the Wooting 80HE+',
+    short: 'the 80HE+ enumerates as 31e3:1412 and its PID was missing, so the SDK reported no keyboard. found it lighting my own board from Linux.',
+    summary:
+      'adds the 80HE+ PID to the alternate-PID check chain. it reuses the 80HE layout and only overrides the model name, the same way the UwU reuses the UwU RGB.',
+    detail: [
+      'before: not connected. after: connected, Wooting 80HE+, 6 x 17, every key lighting where it should.',
+    ],
+    stack: ['C', 'USB HID'],
+  },
   {
     id: 'therock-rocm-sdk-test-path',
     project: 'TheRock',
@@ -1102,7 +1250,6 @@ export const contributions = [
     ],
     stack: ['Python', 'ROCm', 'unittest'],
   },
-
   {
     id: 'wry-permissionkind-docs',
     project: 'wry',

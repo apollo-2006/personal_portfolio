@@ -99,25 +99,25 @@
 
 <h2>Open-Source Contributions</h2>
 <p class="note">
-  52 pull requests and 12 issues across 17 upstream projects, 34 merged. Most began as a bug I found, reported, and
+  64 pull requests and 11 issues across 19 upstream projects, 52 merged. Most began as a bug I found, reported, and
   then fixed myself. Write-ups at abirdeol.tech/work.
 </p>
 
 <div class="entry">
   <div class="entry-head">
-    <span class="name">Vulkan and SPIR-V &middot; validation layers, SPIRV-Tools, SPIRV-Cross, glslang, Mesa, wgpu</span>
-    <span class="stack">| C++, SPIR-V, GPU-AV, RADV, lavapipe</span>
-    <span class="tag">25 MERGED</span>
+    <span class="name">Vulkan and SPIR-V &middot; validation layers, SPIRV-Tools, SPIRV-Cross, glslang, DXC, Mesa, wgpu</span>
+    <span class="stack">| C++, SPIR-V, GPU-AV, RADV</span>
+    <span class="tag">39 MERGED</span>
   </div>
   <ul>
     <li>Fixed a GPU-AV segfault in <code>vkCreateComputePipelines</code> on any <code>coopMatLoad</code> or
       <code>coopMatStore</code> with a runtime stride, which the instrumentation pass read as a constant (#13098 to
       #13104). Fixed an abort when GPU-AV decoded a shader offset that never named an instruction, found under a
-      llama.cpp workload (#13134 to #13150, five review rounds). Mesh shading fixes in the validation layers (#13246, #13260),
-      glslang (#4467), wgpu (#10496, #10497) and lavapipe (!44818).</li>
+      llama.cpp workload (#13134 to #13150, five review rounds). Fixed interface checks skipping blocks with nested
+      structs (#13789). Mesh shading fixes in the layers, glslang, wgpu, DXC and lavapipe.</li>
     <li>Ran the full suite on lavapipe, Mesa's CPU Vulkan driver, at the maintainer's suggestion: added validation
       that linked pipeline libraries with independent sets never had (#13208), made tests portable
-      (#13209, #13217), fixed a false warning on depth/stencil resolves (#13241), moved export checks to allocation (#13245), and reported four RADV and Mesa driver bugs with the VUID showing the application
+      (#13209, #13217), fixed three lavapipe out-of-bounds accesses (!46677), and reported four RADV and Mesa driver bugs with the VUID showing the application
       was valid. Two became RADV fixes and CTS tickets.</li>
   </ul>
 </div>
@@ -145,7 +145,7 @@
   <div class="entry-head">
     <span class="name">AMD &middot; lemonade SDK and ROCm TheRock</span>
     <span class="stack">| C++, Python</span>
-    <span class="tag">3 MERGED</span>
+    <span class="tag">5 MERGED</span>
   </div>
   <ul>
     <li>AMD GPUs on Linux were named by their raw KFD <code>gfx_target_version</code>, so an RX 9070 XT reported itself
@@ -159,15 +159,15 @@
 <div class="entry">
   <div class="entry-head">
     <span class="name">Memory-safety fixes</span>
-    <span class="stack">| Hugging Face candle and tokenizers, espeak-ng, pdf-rs, Rust cargo</span>
+    <span class="stack">| Hugging Face candle and tokenizers, espeak-ng, pdf-rs</span>
   </div>
   <ul>
     <li>Undefined behaviour loading quantized GGML tensors, a byte slice cast to blocks with no length or alignment
       check; and a heap overflow in <code>Tensor::from_raw_buffer</code> reachable from safe code, where a seven-byte
       f32 buffer wrote past its allocation and returned <code>Ok</code> (candle #3963, #3965, found with Miri).</li>
     <li>A malformed BPE merge list producing invalid UTF-8 through <code>from_utf8_unchecked</code>; the fix deletes
-      the unsafe block (tokenizers #2398). An unsigned subtraction reading before a heap string on ordinary voice
-      selection, found under UBSan (espeak-ng #2530).</li>
+      the unsafe block (tokenizers #2398). A zero-length phoneme file crashing espeak-ng through an
+      unchecked NULL buffer (#2537).</li>
   </ul>
 </div>
 
@@ -246,7 +246,7 @@
   <span style="font-weight:700">Additional:</span> custom_mem_alloc (thread-safe <code>malloc</code> over one <code>mmap</code> region, benchmarked against glibc) &middot; nexus_editor (CRDT editor, Go) &middot; photon_tracer (CPU path
   tracer, 1080p at 50 spp in half a second on 32 threads) &middot; neon_vm (bytecode VM) &middot; cpu_rasterizer and
   rasterizer_engine (software 3D pipelines, JS and C++/SDL2) &middot; radiant_slice (FPS systems, Unreal Engine 5)
-  &middot; thermal_monitor, terminal_dashboard, valo_scout, cal-cli. 30 public repositories, 11 with live demos.
+  &middot; thermal_monitor, terminal_dashboard, valo_scout, cal-cli. 19 public repositories, 11 with live demos.
 </p>
 
 <h2>Activities</h2>
